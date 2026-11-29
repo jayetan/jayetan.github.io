@@ -4,7 +4,8 @@ Personal portfolio for Jaye Tan, a senior software engineer with 12+ years of ex
 WordPress/PHP platforms, full-stack web, and agentic AI. Built with Astro and deployed to GitHub
 Pages at [jayetan.github.io](https://jayetan.github.io/).
 
-- Static site: no backend, database, analytics, or third-party runtime requests.
+- Static site: no backend or database. Leadfeeder visitor tracking is the only third-party
+  runtime request.
 - Two themes (system preference by default, persisted manual toggle) with no flash on load.
 - Case studies as Markdown content, project archive as Zod-validated JSON.
 - Small client-side enhancements only (theme toggle, mobile nav, portfolio terminal, work
@@ -202,4 +203,5 @@ astro.config.mjs               site/base, sitemap
 - Accessibility: semantic landmarks, one `h1` per page, skip link, visible focus styles, keyboard
   navigation, text status badges (never color alone), and `prefers-reduced-motion` support.
 - Fonts are self-hosted from `@fontsource-variable` packages; there are no Google Fonts requests.
-- No analytics or tracking is included.
+- Leadfeeder visitor tracking is loaded from the inline script in `src/layouts/Base.astro`.
+  Remove that script if tracking is not wanted.
