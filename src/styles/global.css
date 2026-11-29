@@ -1062,8 +1062,6 @@ a.tile:hover {
   aspect-ratio: 4 / 5;
   border: 1px dashed var(--border-strong);
   border-radius: var(--radius);
-  padding: var(--space-4);
-  padding-bottom: 0;
   margin: 0 auto;
   min-height: 310px;
   font-family: var(--font-mono);
