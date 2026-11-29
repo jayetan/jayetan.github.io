@@ -1,0 +1,18 @@
+---
+import type { Project } from '../lib/projects';
+
+type Props = {
+  status: Project['status'];
+}
+
+const { status } = Astro.props;
+
+const labels: Record<Project['status'], string> = {
+  active: 'Active',
+  ongoing: 'Ongoing',
+  superseded: 'Superseded',
+  decommissioned: 'Decommissioned'
+};
+---
+
+<span class="badge" data-status={status}>{labels[status]}</span>

@@ -1,0 +1,50 @@
+---
+import { site, links } from '../data/site';
+import { withBase } from '../lib/url';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="wrap">
+    <p class="hero-eyebrow">
+      <span class="status-dot" aria-hidden="true"></span>
+      senior software engineer
+    </p>
+    <h1 id="hero-heading">
+      Senior Software Engineer building WordPress platforms, automation tooling, and agentic AI.
+    </h1>
+    <p class="hero-sub">
+      12+ years shipping production websites and internal tools. Based in the Philippines.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn--primary" href={withBase('/#work')} rel="nofollow">View work</a>
+      <a class="btn" href={withBase(links.resume)} target="_blank"rel="noopener noreferrer nofollow"
+      >
+        Download resume
+        <span class="visually-hidden">(PDF, opens in a new tab)</span>
+        <span class="external-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14" /></svg></span>
+      </a>
+    </div>
+    <div class="social-row">
+      <a href={links.github} target="_blank"rel="noopener noreferrer nofollow"
+      >
+        GitHub
+        <span class="visually-hidden">(opens in a new tab)</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={links.linkedin} target="_blank"rel="noopener noreferrer nofollow"
+      >
+        LinkedIn
+        <span class="visually-hidden">(opens in a new tab)</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <a href={links.email} rel="nofollow">
+        Email
+        <span class="visually-hidden">({site.email})</span>
+      </a>
+      <span class="sep" aria-hidden="true">/</span>
+      <span class="mono">{site.location}</span>
+    </div>
+  </div>
+</section>

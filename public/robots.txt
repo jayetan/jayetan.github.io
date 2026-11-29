@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# AI crawlers and agents are welcome. Machine-readable site overview:
+# https://jayetan.github.io/llms.txt
+
+Sitemap: https://jayetan.github.io/sitemap-index.xml

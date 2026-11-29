@@ -1,0 +1,15 @@
+---
+type Props = {
+  group: string;
+  skills: string[];
+}
+
+const { group, skills } = Astro.props;
+---
+
+<div class="skill-group">
+  <h3>{group}</h3>
+  <ul class="tags">
+    {skills.map((skill) => <li class="tag">{skill}</li>)}
+  </ul>
+</div>

@@ -1,0 +1,81 @@
+---
+import type { Project } from '../lib/projects';
+import StatusBadge from './StatusBadge.astro';
+import { withBase } from '../lib/url';
+
+type Props = {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+
+let href: string | undefined;
+if (project.caseStudy) {
+  href = withBase(`/work/${project.caseStudy}/`);
+} else if (project.url) {
+  href = project.url;
+}
+
+const external = Boolean(href && /^https?:/.test(href));
+const Tag = href ? 'a' : 'article';
+const showBody = project.size !== 'small';
+---
+
+<Tag
+  class:list={['tile', `tile--${project.size}`]}
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={href ? (external ? 'noopener noreferrer nofollow' : 'nofollow') : undefined}
+>
+  {
+    project.image && (
+      <img
+        class="tile-media"
+        src={withBase(project.image)}
+        alt={project.imageAlt ?? ''}
+        width="1280"
+        height="720"
+        loading="lazy"
+        decoding="async"
+      />
+    )
+  }
+
+  <h3 class="tile-name">
+    {project.name}
+    {
+      external && (
+        <>
+          <span class="external-mark" aria-hidden="true"> ↗</span>
+          <span class="visually-hidden"> (opens in a new tab)</span>
+        </>
+      )
+    }
+  </h3>
+
+  {
+    showBody && <p class="tile-summary">{project.summary}</p>
+  }
+
+  {
+    showBody && project.role && <p class="tile-note">{project.role}</p>
+  }
+
+  {
+    project.note && (
+      <p class="tile-note">
+        {project.note}
+      </p>
+    )
+  }
+
+  <ul class="tags" aria-label={`${project.name} technologies`}>
+    {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+  </ul>
+
+  <div class="tile-foot">
+    <StatusBadge status={project.status} />
+    <span class="tile-year">{project.year}</span>
+  </div>
+</Tag>

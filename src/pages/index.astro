@@ -1,0 +1,201 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import AgentTerminal from '../components/AgentTerminal.astro';
+import WorkFeed from '../components/WorkFeed.astro';
+import SkillGroup from '../components/SkillGroup.astro';
+import { skillGroups } from '../data/skills';
+import { site, links } from '../data/site';
+import { withBase } from '../lib/url';
+
+const experience = [
+  {
+    when: 'Jan 2025 — Present',
+    role: 'Senior Software Engineer',
+    org: 'Greydient Lab',
+    note: 'Leads engineering on a three-developer agency team: custom WordPress themes, ACF blocks, and reusable templates; an internal starter theme on ACF Pro and StoutLogic; a Figma-to-Tailwind/ACF WP-CLI code generator; CI/CD with automated testing and Google Chat alerts; a SvelteKit data-fabric frontend, a React/Next.js HR app, Playwright automation, and mentoring junior developers.',
+  },
+  {
+    when: 'Oct 2024 — Jan 2025',
+    role: 'Senior Web Developer',
+    org: 'Greydient Lab',
+    note: 'Delivered custom WordPress/ACF and WooCommerce sites plus React and Next.js apps; added Playwright end-to-end testing; maintained production WordPress sites through core, plugin, and PHP updates.',
+  },
+  {
+    when: 'Aug 2021 — Oct 2024',
+    role: 'Senior Frontend Developer',
+    org: 'Greydient Lab',
+    note: 'Built WordPress/WooCommerce and React/Next.js sites from Figma designs; introduced Playwright end-to-end testing; supported production sites with performance work and troubleshooting.',
+  },
+  {
+    when: 'Jan 2020 — Aug 2021',
+    role: 'Software Engineer',
+    org: 'FavoriteMedium',
+    note: 'Custom WordPress/WooCommerce with ACF blocks and React frontends; researched cross-platform mobile frameworks; prototyped internal WordPress plugins.',
+  },
+  {
+    when: 'May 2018 — Jan 2020',
+    role: 'App Developer',
+    org: 'FavoriteMedium',
+    note: 'WordPress/WooCommerce and React.js sites; researched low-code cross-platform mobile frameworks and built feasibility prototypes.',
+  },
+  {
+    when: 'Sep 2017 — Apr 2018',
+    role: 'Mid-Level Frontend Developer',
+    org: 'Montgomery Fitch',
+    note: 'WordPress/WooCommerce from Photoshop designs; HTML email templates and frontend layouts in HTML, CSS, and JavaScript.',
+  },
+  {
+    when: 'May 2014 — Aug 2017',
+    role: 'Web Developer',
+    org: 'FavoriteMedium',
+    note: 'HTML/JS/WordPress/Drupal sites from Photoshop designs; sole developer of the WARINK multimedia storytelling site; an interactive scroll-triggered SVG site for a Smithsonian museum project.',
+  },
+  {
+    when: '2014 — Present',
+    role: 'Independent Projects & Freelance',
+    org: 'Freelance',
+    note: 'Django REST Framework API for a healthcare app; custom WordPress/WooCommerce for small businesses; a React + Electron desktop POS; a Flutter app on Google Play for a water utility company (decommissioned).',
+  },
+];
+
+
+const homeUrl = new URL(withBase('/'), Astro.site ?? Astro.url).href;
+const personId = `${homeUrl}#person`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${homeUrl}#website`,
+      url: homeUrl,
+      name: site.title,
+      description: site.description,
+      inLanguage: 'en',
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${homeUrl}#page`,
+      url: homeUrl,
+      name: site.title,
+      isPartOf: { '@id': `${homeUrl}#website` },
+      mainEntity: {
+        '@type': 'Person',
+        '@id': personId,
+        name: site.name,
+        jobTitle: 'Senior Software Engineer',
+        description: site.description,
+        email: site.email,
+        url: homeUrl,
+        sameAs: [links.github, links.linkedin, links.gitlab],
+        knowsAbout: [...new Set(skillGroups.flatMap((group) => group.skills))],
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Nueva Ecija',
+          addressCountry: 'PH',
+        },
+      },
+    },
+  ],
+};
+---
+
+<Base title={site.title} description={site.description} jsonLd={jsonLd}>
+  <Hero />
+
+  <AgentTerminal />
+
+  <WorkFeed />
+
+  <section class="section" id="skills" aria-labelledby="skills-heading">
+    <div class="wrap">
+      <span class="section-label">// skills</span>
+      <div class="section-head">
+        <h2 id="skills-heading">Skills</h2>
+      </div>
+      <div class="skills-grid">
+        {skillGroups.map((group) => <SkillGroup group={group.group} skills={group.skills} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="experience-heading">
+    <div class="wrap">
+      <span class="section-label">// experience</span>
+      <div class="section-head">
+        <h2 id="experience-heading">Experience snapshot</h2>
+      </div>
+      <div class="timeline">
+        {
+          experience.map((item) => (
+            <div class="timeline-item">
+              <span class="timeline-when">{item.when}</span>
+              <div>
+                <p class="timeline-role">{item.role}</p>
+                <p class="timeline-org">{item.org}</p>
+                <p class="timeline-note">{item.note}</p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+      <p class="timeline-more">
+        Full history in the <a href={withBase(links.resume)} target="_blank" rel="noopener noreferrer nofollow">resume (PDF<span class="visually-hidden">, opens in a new tab</span>)</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-heading">
+    <div class="wrap">
+      <span class="section-label">// about</span>
+      <div class="section-head">
+        <h2 id="about-heading">About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a senior software engineer with 12+ years of experience, specializing in WordPress
+            architecture and the tooling around it: reusable starter themes, ACF-powered blocks,
+            CI/CD, and end-to-end testing. I also build full-stack applications with React,
+            Next.js, and SvelteKit, and agentic AI applications with LangChain and LangGraph.
+          </p>
+          <p>
+            I lead technical decisions, review code, and mentor junior developers on a small agency
+            team. I like turning repetitive work into reliable automation.
+          </p>
+        </div>
+        <div class="about-photo">
+          <img
+            src={withBase('/profile.png')}
+            alt="Portrait of Jaye Tan"
+            width="800"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="contact-heading">
+    <div class="wrap">
+      <span class="section-label">// contact</span>
+      <h2 id="contact-heading">Contact</h2>
+      <p>Email is the best way to reach me. Based in {site.location}.</p>
+      <a class="contact-email" href={links.email} rel="nofollow">{site.email}</a>
+      <div class="contact-links">
+        <a href={links.github} target="_blank" rel="noopener noreferrer nofollow">
+          GitHub <span class="visually-hidden">(opens in a new tab)</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href={links.linkedin} target="_blank" rel="noopener noreferrer nofollow">
+          LinkedIn <span class="visually-hidden">(opens in a new tab)</span><span aria-hidden="true">↗</span>
+        </a>
+        <a href={links.gitlab} target="_blank" rel="noopener noreferrer nofollow">
+          GitLab <span class="visually-hidden">(opens in a new tab)</span><span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

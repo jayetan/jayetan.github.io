@@ -1,0 +1,24 @@
+---
+type Props = {
+  index: number;
+  title: string;
+  summary: string;
+  tags: string[];
+  href: string;
+}
+
+const { index, title, summary, tags, href } = Astro.props;
+const label = String(index).padStart(2, '0');
+---
+
+<a class="work-card" href={href} rel="nofollow">
+  <div class="work-card-top">
+    <span class="work-index" aria-hidden="true">{label}</span>
+    <h3>{title}</h3>
+  </div>
+  <span class="work-arrow" aria-hidden="true">↗</span>
+  <p>{summary}</p>
+  <ul class="tags" aria-label="Technologies">
+    {tags.map((tag) => <li class="tag">{tag}</li>)}
+  </ul>
+</a>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Placeholder cover image, 1600 by 900">
+  <style>
+    .bg { fill: #efefec; }
+    .frame { fill: none; stroke: #c9c9c2; stroke-width: 4; stroke-dasharray: 18 14; }
+    .label {
+      fill: #6b7280;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 40px;
+      letter-spacing: 0.1em;
+      text-anchor: middle;
+    }
+    .hint { font-size: 24px; letter-spacing: 0.04em; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #14181d; }
+      .frame { stroke: #333c45; }
+      .label { fill: #9aa3ad; }
+    }
+  </style>
+  <rect class="bg" width="1600" height="900" />
+  <rect class="frame" x="24" y="24" width="1552" height="852" />
+  <text class="label" x="800" y="432">COVER IMAGE</text>
+  <text class="label hint" x="800" y="492">1600 × 900</text>
+  <text class="label hint" x="800" y="532">replace placeholder-cover.svg</text>
+</svg>

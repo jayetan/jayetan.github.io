@@ -1,0 +1,140 @@
+---
+import { getCollection } from 'astro:content';
+import { getProjects } from '../lib/projects';
+import WorkCard from './WorkCard.astro';
+import ProjectTile from './ProjectTile.astro';
+import { sites } from '../data/sites';
+import { withBase } from '../lib/url';
+
+// Tiles visible before "Load more". Only used once JS is available; without JS
+// every project is rendered and visible.
+const INITIAL_TAIL = 10;
+const BATCH_SIZE = 12;
+
+const caseStudies = (await getCollection('work')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const caseStudyIds = new Set(caseStudies.map((entry) => entry.id));
+
+// Projects that already appear above as a full case-study card are not repeated.
+const archive = getProjects().filter(
+  (project) => !project.caseStudy || !caseStudyIds.has(project.caseStudy),
+);
+---
+
+<section class="section" id="work" aria-labelledby="work-heading">
+  <div class="wrap">
+    <span class="section-label">// work</span>
+    <div class="section-head">
+      <h2 id="work-heading">Work</h2>
+    </div>
+    <p class="section-intro">
+      Case studies for the work worth explaining, live client sites, then the rest of the archive
+      with honest notes on what is still live.
+    </p>
+
+    <div class="work-list">
+      {
+        caseStudies.map((entry, i) => (
+          <WorkCard
+            index={i + 1}
+            title={entry.data.title}
+            summary={entry.data.summary}
+            tags={entry.data.tags}
+            href={withBase(`/work/${entry.id}/`)}
+          />
+        ))
+      }
+    </div>
+
+    <div class="work-sites" id="sites">
+      <h3 class="work-archive-heading">Selected sites</h3>
+      <div class="sites-list">
+        {
+          sites.map((item) => (
+            <a class="site-row" href={item.url} target="_blank" rel="noopener noreferrer nofollow">
+              <span class="site-main">
+                <span class="site-name">{item.name}</span>
+                <span class="site-desc">{item.desc}</span>
+              </span>
+              <span class="site-url">
+                Visit ↗<span class="visually-hidden"> (opens in a new tab)</span>
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      archive.length > 0 && (
+        <div class="work-archive" id="archive">
+          <h3 class="work-archive-heading" id="archive-heading">
+            More projects
+          </h3>
+          <div
+            class="bento"
+            id="work-archive-grid"
+            data-work-tail
+            data-initial={INITIAL_TAIL}
+            data-batch={BATCH_SIZE}
+          >
+            {archive.map((project, i) => (
+              <ProjectTile project={project} index={i} />
+            ))}
+          </div>
+          <div class="work-more" data-work-more hidden>
+            <button
+              class="btn"
+              type="button"
+              data-work-more-btn
+              aria-expanded="false"
+              aria-controls="work-archive-grid"
+            >
+              Load more work
+            </button>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<script>
+  const tail = document.querySelector('[data-work-tail]');
+  const more = document.querySelector('[data-work-more]');
+  const button = more?.querySelector('[data-work-more-btn]');
+
+  if (tail && more && button) {
+    const items = Array.from(tail.children);
+    const initial = Number(tail.getAttribute('data-initial')) || items.length;
+    const batch = Number(tail.getAttribute('data-batch')) || 12;
+    let shown = initial;
+
+    const render = () => {
+      items.forEach((item, i) => item.toggleAttribute('hidden', i >= shown));
+      const exhausted = shown >= items.length;
+
+      button.toggleAttribute('disabled', exhausted);
+      if (exhausted) {
+        button.textContent = 'All projects shown';
+        button.removeAttribute('aria-expanded');
+        button.removeAttribute('aria-controls');
+      } else {
+        button.setAttribute('aria-expanded', String(shown > initial));
+      }
+    };
+
+    // Only offer the control when there is something behind it.
+    if (items.length > initial) {
+      more.hidden = false;
+      render();
+
+      button.addEventListener('click', () => {
+        shown = Math.min(shown + batch, items.length);
+        render();
+      });
+    }
+  }
+</script>

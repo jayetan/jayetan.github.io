@@ -1,0 +1,685 @@
+[
+  {
+    "id": "agentic-hr-chatbot",
+    "name": "Agentic HR Chatbot",
+    "year": "2026",
+    "status": "active",
+    "size": "large",
+    "summary": "A privacy-first LangGraph agent in Google Chat that answers HR questions and handles leave and records requests.",
+    "role": "Sole developer",
+    "tags": [
+      "LangChain",
+      "LangGraph",
+      "TypeScript",
+      "Prisma",
+      "Google Chat"
+    ],
+    "image": "/projects/hr-chatbot.webp",
+    "imageAlt": "Dark chat interface with HR assistant messages and tool labels.",
+    "caseStudy": "agentic-hr-chatbot"
+  },
+  {
+    "id": "electron-pos",
+    "name": "AgriBusiness Desktop POS",
+    "year": "2026",
+    "status": "active",
+    "size": "large",
+    "summary": "React + Electron point-of-sale desktop application for a small retailer.",
+    "tags": [
+      "React",
+      "Electron",
+      "POS",
+      "Supabase",
+      "Ant Design"
+    ],
+    "image": "/projects/agri-pos.png",
+    "imageAlt": "agri business desktop pos screenshot"
+  },
+  {
+    "id": "data-fabric-frontend",
+    "name": "DeltaStream Web Console",
+    "year": "2023",
+    "status": "active",
+    "size": "large",
+    "summary": "Lead frontend development in SvelteKit for a US-based data fabric app connecting six data platforms.",
+    "role": "Lead frontend developer",
+    "tags": [
+      "SvelteKit",
+      "TypeScript",
+      "Data platforms"
+    ],
+    "image": "/projects/data-fabric.webp",
+    "imageAlt": "Dark data-flow diagram connecting several database nodes.",
+    "caseStudy": "data-fabric-sveltekit"
+  },
+  {
+    "id": "risingwave",
+    "name": "RisingWave",
+    "year": "2023",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for RisingWave.",
+    "tags": [
+      "WordPress",
+      "Tailwind",
+      "ACF",
+      "SCSS"
+    ],
+    "image": "/projects/risingwave.png",
+    "imageAlt": "risingwave website screenshot"
+  },
+  {
+    "id": "wherobots",
+    "name": "Wherobots",
+    "year": "2023",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Wherobots.",
+    "tags": [
+      "WordPress",
+      "Tailwind",
+      "ACF",
+      "SCSS"
+    ],
+    "image": "/projects/wherobots.png",
+    "imageAlt": "wherobots website screenshot"
+  },
+  {
+    "id": "circlex",
+    "name": "CircleX",
+    "year": "2022",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for CircleX.",
+    "tags": [
+      "WordPress",
+      "Bootstrap",
+      "HTML",
+      "SCSS",
+      "ACF"
+    ],
+    "image": "/projects/circlesx.png",
+    "imageAlt": "circlesx website screenshot"
+  },
+  {
+    "id": "cybersierra",
+    "name": "Cyber Sierra",
+    "year": "2022",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Cyber Sierra.",
+    "tags": [
+      "WordPress",
+      "Bootstrap",
+      "HTML",
+      "SCSS",
+      "ACF"
+    ],
+    "image": "/projects/cyber-sierra.png",
+    "imageAlt": "cyber sierra website screenshot"
+  },
+  {
+    "id": "the-newcastaways",
+    "name": "The Newcastaways",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for The Newcastaways.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/thenewcastaways.png",
+    "imageAlt": "the newcastaways website screenshot"
+  },
+  {
+    "id": "datatribe",
+    "name": "DataTribe",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for DataTribe.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/datatribe.png",
+    "imageAlt": "datatribe website screenshot"
+  },
+  {
+    "id": "digitalmirage",
+    "name": "Digital Mirage",
+    "year": "2018",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Digital Mirage.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/digital-mirage.png",
+    "imageAlt": "digital mirage website screenshot"
+  },
+  {
+    "id": "mission-beach",
+    "name": "Mission Beach",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for Mission Beach.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/mission-beach.png",
+    "imageAlt": "mission beach website screenshot"
+  },
+  {
+    "id": "qmetrix",
+    "name": "Qmetrix",
+    "year": "2018",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Qmetrix.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/qmetrix.png",
+    "imageAlt": "qmetrix website screenshot"
+  },
+  {
+    "id": "viewa",
+    "name": "Viewa",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for Viewa.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/viewa.png",
+    "imageAlt": "viewa website screenshot"
+  },
+  {
+    "id": "adelaide-student-housing",
+    "name": "Adelaide Student Housing",
+    "year": "2017",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress site with listing functionality for Adelaide Student Housing.",
+    "tags": [
+      "WordPress",
+      "Listings",
+      "PHP"
+    ],
+    "image": "/projects/adelaidestudenthousing.png",
+    "imageAlt": "adelaide student housing website screenshot"
+  },
+  {
+    "id": "carnbrea",
+    "name": "Carnbrea",
+    "year": "2017",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Carnbrea.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/carnbrea.png",
+    "imageAlt": "carnbrea website screenshot"
+  },
+  {
+    "id": "flowers-by-pablo",
+    "name": "Flowers by Pablo",
+    "year": "2017",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WooCommerce store build for Flowers by Pablo.",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "PHP"
+    ],
+    "image": "/projects/flowersbypablo.png",
+    "imageAlt": "flowers by pablo website screenshot"
+  },
+  {
+    "id": "gotivation",
+    "name": "Gotivation",
+    "year": "2017",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for Gotivation.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/gotivation.png",
+    "imageAlt": "gotivation website screenshot"
+  },
+  {
+    "id": "my-fashion-parade",
+    "name": "My Fashion Parade",
+    "year": "2017",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for My Fashion Parade.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/myfashionparade.png",
+    "imageAlt": "my fashion parade website screenshot"
+  },
+  {
+    "id": "onelearn",
+    "name": "OneLearn",
+    "year": "2017",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for OneLearn.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/one-learn.png",
+    "imageAlt": "onelearn website screenshot"
+  },
+  {
+    "id": "petalier",
+    "name": "Petalier",
+    "year": "2017",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WooCommerce store build for Petalier.",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "PHP"
+    ],
+    "image": "/projects/petalier.png",
+    "imageAlt": "petalier website screenshot"
+  },
+  {
+    "id": "real-support-choices",
+    "name": "Real Support Choices",
+    "year": "2017",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for Real Support Choices.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/realsupportchoices.png",
+    "imageAlt": "real support choices website screenshot"
+  },
+  {
+    "id": "theglasshouseflowers",
+    "name": "The Glasshouse Flowers",
+    "year": "2017",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WooCommerce store build for The Glasshouse Flowers.",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "PHP"
+    ],
+    "image": "/projects/theglasshouseflowers.png",
+    "imageAlt": "the glasshouse flowers website screenshot"
+  },
+  {
+    "id": "you-review",
+    "name": "You Review",
+    "year": "2017",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for You Review.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/you-review.png",
+    "imageAlt": "you review website screenshot"
+  },
+  {
+    "id": "gtd-asia",
+    "name": "GTD Asia",
+    "year": "2016",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for GTD Asia.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/gtd.png",
+    "imageAlt": "gtd asia website screenshot"
+  },
+  {
+    "id": "ptsi-phil",
+    "name": "PTSI Phil",
+    "year": "2016",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for PTSI Phil.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/ptsi.png",
+    "imageAlt": "ptsi phil website screenshot"
+  },
+  {
+    "id": "solera-network",
+    "name": "Solera4Me",
+    "year": "2016",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for Solera4Me.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/solera.png",
+    "imageAlt": "solera4me website screenshot"
+  },
+  {
+    "id": "south-sartorial",
+    "name": "South Sartorial",
+    "year": "2016",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "WordPress website for South Sartorial.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/south-sartorial.png",
+    "imageAlt": "south sartorial website screenshot"
+  },
+  {
+    "id": "warink",
+    "name": "WARINK",
+    "year": "2016",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "A multimedia storytelling site built as sole developer that gained public traction.",
+    "role": "Sole developer",
+    "tags": [
+      "HTML5",
+      "Bootstrap",
+      "CSS",
+      "jQuery"
+    ],
+    "image": "/projects/warink.webp",
+    "imageAlt": "WARINK title card with the words: A storytelling platform where long-form multimedia pieces found an audience.",
+    "caseStudy": "warink"
+  },
+  {
+    "id": "agloan",
+    "name": "AG Loan",
+    "year": "2015",
+    "status": "superseded",
+    "size": "large",
+    "summary": "WordPress website for AG Loan.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ],
+    "image": "/projects/agloan.png",
+    "imageAlt": "ag loan website screenshot"
+  },
+  {
+    "id": "diversify-designs",
+    "name": "Diversify Designs",
+    "year": "2015",
+    "status": "decommissioned",
+    "size": "large",
+    "summary": "Static HTML website.",
+    "tags": [
+      "HTML",
+      "CSS"
+    ],
+    "image": "/projects/diversify-designs.png",
+    "imageAlt": "diversify designs website screenshot"
+  },
+  {
+    "id": "ashlar-wp-cli",
+    "name": "Ashlar WP-CLI Tools",
+    "year": "2026",
+    "status": "active",
+    "size": "medium",
+    "summary": "Two WP-CLI must-use plugins: Figma design tokens to Tailwind CSS v4, and ACF field validation with render template generation.",
+    "role": "Sole developer",
+    "tags": [
+      "WP-CLI",
+      "PHP",
+      "Tailwind CSS",
+      "ACF Pro",
+      "Figma"
+    ],
+    "caseStudy": "ashlar-wp-cli",
+    "note": "Internal developer tooling."
+  },
+  {
+    "id": "figma-acf-generator",
+    "name": "Figma-to-ACF Code Generator",
+    "year": "2024",
+    "status": "active",
+    "size": "medium",
+    "summary": "A WP-CLI tool that turns structured Figma JSON into Tailwind markup and ACF block templates.",
+    "role": "Sole developer",
+    "tags": [
+      "WP-CLI",
+      "PHP",
+      "ACF Pro",
+      "Tailwind CSS"
+    ],
+    "caseStudy": "figma-acf-generator",
+    "note": "Internal developer tooling."
+  },
+  {
+    "id": "ashlar-theme",
+    "name": "Ashlar WordPress Theme",
+    "year": "2021",
+    "status": "active",
+    "size": "medium",
+    "summary": "A component-based WordPress starter theme with ACF blocks, Tailwind CSS v4, TypeScript, Alpine.js, and Vite.",
+    "role": "Sole developer",
+    "tags": [
+      "WordPress",
+      "PHP",
+      "Tailwind CSS",
+      "TypeScript",
+      "ACF Pro"
+    ],
+    "caseStudy": "ashlar-theme",
+    "note": "Third version, started in 2021."
+  },
+  {
+    "id": "internal-hr-app",
+    "name": "Internal HR Application",
+    "year": "2021",
+    "status": "active",
+    "size": "medium",
+    "summary": "Employee records, leave filing, resource allocation, and Google Chat notifications in a React app.",
+    "role": "Full-stack developer",
+    "tags": [
+      "Next.js",
+      "React",
+      "Prisma",
+      "MySQL",
+      "Firebase"
+    ],
+    "note": "Internal tool, not publicly accessible.",
+    "caseStudy": "internal-hr-app"
+  },
+  {
+    "id": "singapore-prototype",
+    "name": "Gamification app and Prototype dashboard",
+    "year": "2019",
+    "status": "decommissioned",
+    "size": "medium",
+    "summary": "Built a gamification web app and prototype dashboard for Behavioural Loyalty Platform Company",
+    "tags": [
+      "Angular",
+      "HTML",
+      "Prototype",
+      "SCSS",
+      "TypeScript"
+    ],
+    "image": "/projects/bpi-netflix-gamification.png",
+    "imageAlt": "bpi netflix gamification app screenshot"
+  },
+  {
+    "id": "ph-com-ccwd",
+    "name": "CCWD App",
+    "year": "2021",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "Android application for CCWD for viewing records.",
+    "tags": [
+      "Flutter",
+      "Dart",
+      "API",
+      "Node.js",
+      "TypeScript"
+    ],
+    "caseStudy": "ccwd"
+  },
+  {
+    "id": "healthcare-api",
+    "name": "Healthcare API",
+    "year": "2021",
+    "status": "ongoing",
+    "size": "small",
+    "summary": "Django REST Framework API built for a healthcare app.",
+    "tags": [
+      "Django",
+      "Python",
+      "REST",
+      "Bot Crawler"
+    ]
+  },
+  {
+    "id": "covid-outcomes",
+    "name": "COVID Outcomes",
+    "year": "2020",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "React web application built in 2020.",
+    "tags": [
+      "React",
+      "JavaScript"
+    ]
+  },
+  {
+    "id": "scandy",
+    "name": "Scandy",
+    "year": "2020",
+    "status": "superseded",
+    "size": "small",
+    "summary": "WooCommerce store build.",
+    "tags": [
+      "WordPress",
+      "WooCommerce",
+      "PHP"
+    ]
+  },
+  {
+    "id": "casa-de-renzo",
+    "name": "Casa de Renzo",
+    "year": "2019",
+    "status": "superseded",
+    "size": "small",
+    "summary": "WordPress site with booking functionality.",
+    "tags": [
+      "WordPress",
+      "Bookings",
+      "PHP"
+    ]
+  },
+  {
+    "id": "satisfy",
+    "name": "Satisfy App",
+    "year": "2019",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "WordPress website.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ]
+  },
+  {
+    "id": "autovault",
+    "name": "Autovault",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "WordPress website.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ]
+  },
+  {
+    "id": "favorite-medium",
+    "name": "Favorite Medium JP",
+    "year": "2018",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "WordPress site migrated to a static site.",
+    "tags": [
+      "WordPress",
+      "Static site",
+      "S3 bucket",
+      "WordPress plugin"
+    ]
+  },
+  {
+    "id": "the-digital-room",
+    "name": "The Digital Room",
+    "year": "2017",
+    "status": "superseded",
+    "size": "small",
+    "summary": "WordPress website.",
+    "tags": [
+      "WordPress",
+      "PHP"
+    ]
+  },
+  {
+    "id": "elite-gsl",
+    "name": "Elite GSL",
+    "year": "2016",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "WordPress site and malware removal work.",
+    "tags": [
+      "WordPress",
+      "Security",
+      "Recovery"
+    ]
+  },
+  {
+    "id": "smithsonian-static",
+    "name": "Smithsonian Museum",
+    "year": "2014",
+    "status": "decommissioned",
+    "size": "small",
+    "summary": "Static HTML site for a Smithsonian museum project, that draws SVG lines when scrolling.",
+    "tags": [
+      "HTML",
+      "CSS",
+      "Bootstrap",
+      "jQuery",
+      "Parallax Effect"
+    ]
+  }
+]
