@@ -164,9 +164,9 @@ Images should be modern formats (WebP/AVIF) placed in `public/projects/`.
 
 1. Name the GitHub repository `jayetan.github.io` so Pages serves it from the domain root, not a
    `/<repo>/` subpath.
-2. Push the repository to GitHub with `master` as the default branch.
+2. Push the repository to GitHub with `main` as the default branch.
 3. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. Push to `master`. The workflow in `.github/workflows/deploy.yml` builds and deploys the site
+4. Push to `main`. The workflow in `.github/workflows/deploy.yml` builds and deploys the site
    to `https://jayetan.github.io/`.
 
 Optional custom domain: add `public/CNAME` containing the domain, configure DNS, and enable
