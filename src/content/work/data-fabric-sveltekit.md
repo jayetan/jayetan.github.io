@@ -2,7 +2,7 @@
 title: 'DeltaStream Web Console (SvelteKit)'
 summary: 'Led frontend development for DeltaStream’s web console, bringing data stores, streaming pipelines, and infrastructure management into one interface.'
 description: 'Frontend development of DeltaStream’s web console using SvelteKit and TypeScript, covering data store connections, stream exploration, SQL pipelines, and infrastructure management.'
-order: 4
+order: 5
 status: 'Client work'
 tags: ['SvelteKit', 'TypeScript', 'Apache Kafka', 'Apache Flink', 'SQL']
 ---

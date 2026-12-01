@@ -15,17 +15,25 @@ coverCaption: 'illustrative example'
 
 I built an HR assistant that works directly inside Google Chat, giving colleagues a way to handle common HR requests without switching between different tools.
 
-It can answer questions about company policies, file and cancel leave requests, look up employee information, check leave schedules, send daily announcements, and manage shared document links.
+The assistant can:
+- Answer questions about company policies
+- File and cancel leave requests
+- Find employee information
+- Check leave schedules
+- Send daily announcements
+- Manage links to shared documents
 
-The tool is currently used by a small group of colleagues within the organization.
+A small group of colleagues uses the assistant.
 
-It supports two operating modes: cloud-based inference using Groq, Gemini, and local Ollama as a fallback, or a fully local setup using Ollama. Both modes use the same agent workflow, tools, guardrails, and data handling. Only the model provider changes.
+The assistant has two operating modes. In cloud mode, it uses Groq, Google Gemini, and local Ollama as a fallback. In local mode, it uses only Ollama. Both modes use the same agent workflow, tools, guardrails, and data rules. Only the model provider changes.
 
-The chatbot also shares its data model with the internal HR portal, keeping employee records, projects, and leave information consistent between the two.
+The assistant shares its data model with the internal HR portal. Both applications use the same employee records, projects, and leave information.
 
 ## The problem
 
-HR requests and employee information were already available through an internal HR web application, but accessing them meant navigating to the portal and handling each request there. I wanted to make these services more accessible by bringing common HR workflows directly into Google Chat, where colleagues already communicate every day.
+HR requests and employee information were already available through an internal HR web application, but accessing them meant navigating to the portal and handling each request there.
+
+I wanted to make these services more accessible by bringing common HR workflows directly into Google Chat, where colleagues already communicate every day.
 
 Since these workflows involve sensitive employee information, integrating an AI assistant also meant addressing how that data is handled. The goal was to provide a convenient chat-based interface to existing HR services without exposing sensitive employee records to third-party AI providers.
 
@@ -35,23 +43,23 @@ Since these workflows involve sensitive employee information, integrating an AI 
 
 Built a ReAct agent using LangGraph with 15 tools validated through Zod.
 
-The tools cover:
-- Filing and cancelling leave requests
-- Viewing leave history and employee availability
-- Checking who's on leave for a specific date or month
-- Looking up employee information and project assignments
-- Retrieving headcount and leave statistics
-- Checking holidays and HR policies
-- Viewing scheduled job status
-- Finding and saving shared document links
+The tools support these tasks:
+- File and cancel leave requests
+- Show leave history and employee availability
+- Show who is on leave for a date or a month
+- Find employee information and project assignments
+- Show headcount and leave statistics
+- Show holidays and HR policies
+- Show the status of scheduled jobs
+- Find and save links to shared documents
 
 ### PII redaction
 
-One of the main parts of the implementation was handling sensitive employee information before it reaches an AI provider.
+PII redaction was a primary part of the work. The system must handle sensitive employee data before the data goes to an AI provider.
 
-Employee data retrieved from the database — including names, email addresses, phone numbers, departments, job titles, employment statuses, and leave dates — is replaced with tokens such as `«NAME_1»` and `«EMAIL_1»`.
+The system gets employee data from the database. This data includes names, email addresses, phone numbers, departments, job titles, employment statuses, and leave dates. The system replaces each value with a token, for example `«NAME_1»` or `«EMAIL_1»`.
 
-The original values are restored on the server after the model responds.
+After the model responds, the server puts the original values back.
 
 A token registry is maintained per conversation, allowing the same employee or value to retain its token across follow-up messages. This keeps conversations consistent without exposing the underlying information to the model.
 
@@ -59,62 +67,60 @@ User-provided text is not automatically redacted, so the protection specifically
 
 ### Identity and access
 
-The authenticated user's identity is resolved from their email address on the server and injected into the tools when they are initialized.
+The server resolves the identity of the authenticated user from the user's email address. The server adds this identity to the tools when they start.
 
-The model does not get to choose or provide a `userId`. This prevents it from acting on behalf of another employee by generating or modifying identity parameters.
+The model cannot select or supply a `userId`. This prevents the model from acting for another employee.
 
 ### Guardrails and validation
 
-Security checks happen before requests reach the model.
+Security checks occur before requests go to the model.
 
-- Prompt-injection attempts are handled through deterministic checks before provider calls.
-- Tool arguments are validated using Zod.
+- The system uses deterministic checks for prompt-injection attempts before it calls a provider.
+- Zod validates the arguments of each tool.
 - A recursion limit prevents the agent from getting stuck in repeated tool calls.
 
 ### Model providers and failover
 
-The chatbot supports multiple model providers.
+The chatbot supports more than one model provider.
 
-In cloud mode, requests follow this order:
+In cloud mode, the request order is:
 1. Groq
 2. Google Gemini
 3. Local Ollama
 
 In local mode, requests go directly to Ollama.
 
-Providers without configured API keys are skipped. If all available providers fail, the API returns a `503` response with the failure reason rather than silently failing.
+The system skips a provider if its API key is not configured. If all available providers fail, the API returns a `503` response and the failure reason. The API does not fail without a message.
 
 ### Scheduled HR announcements
 
-Daily cron jobs run at 8:00 AM in the company's timezone.
-
-They handle:
+Cron jobs run each day at 8:00 AM in the company time zone. The jobs send:
 - Daily HR announcements
 - Holiday reminders
 - Employee birthdays
 - Work anniversaries
 
-The `/status` endpoint keeps a record of individual job executions, making it easier to check whether a particular task ran successfully.
+The `/status` endpoint keeps a record of each job execution. This makes it easy to check if a task ran correctly.
 
-Announcement content is generated using the same provider chain. The expected output is a validated JSON object, with individual fields falling back to predefined templates when generation fails. This way, a provider outage does not prevent an announcement from being sent.
+The system uses the same provider chain to generate announcement content. The expected output is a validated JSON object. If generation fails, each field uses a predefined template. Thus, a provider outage does not stop an announcement.
 
 ### Leave management
 
-Employees can submit or cancel leave requests directly through Google Chat.
+Employees can submit or cancel leave requests in Google Chat.
 
-Requests are saved through Prisma, followed by an approval card sent to Google Chat and an email notification to HR.
+The system saves each request through Prisma. It then sends an approval card to Google Chat and an email notification to HR.
 
 ### Document registry
 
-Added a document registry for locating and saving shared resources, including Google Docs, Sheets, Slides, Drive, and Notion links.
+I added a document registry. It finds and saves shared resources. These resources include Google Docs, Sheets, Slides, Drive, and Notion links.
 
-New links go through a preview-and-confirm step before being saved. Document ownership is assigned using the authenticated user's email rather than information supplied by the model.
+A new link goes through a preview-and-confirm step before the system saves it. The system assigns document ownership from the authenticated user's email address, not from information that the model supplies.
 
 ### Tracing and debugging
 
-Integrated optional LangSmith tracing to inspect agent execution, tool calls, and model interactions.
+I added optional LangSmith tracing. It shows agent execution, tool calls, and model interactions.
 
-Tracing receives the same redacted payloads used by the model providers. Input and output collection can also be disabled entirely when needed.
+Tracing receives the same redacted payloads that the model providers receive. The system can also disable input and output collection fully when necessary.
 
 ## Tech stack
 
@@ -128,16 +134,16 @@ Tracing receives the same redacted payloads used by the model providers. Input a
 
 ## Outcome
 
-The chatbot is currently being used internally by a small group of colleagues. It has not been rolled out company-wide.
+A small group of colleagues uses the chatbot internally. It is not available to the full company.
 
-The project established a working approach for using LLMs with sensitive HR data without sending database-derived personal information to external providers.
+The project established a workable method to use LLMs with sensitive HR data. The system does not send database-derived personal information to external providers.
 
-I also added smoke tests covering all agent tools, RAG, security refusals, PII redaction, token consistency across multiple conversation turns, and read-only cron status.
+I also added smoke tests. They cover all agent tools, RAG, security refusals, PII redaction, token consistency across multiple conversation turns, and read-only cron status.
 
 ## What I learned
 
-Working with sensitive data changes how an AI agent needs to be designed. Redaction cannot simply be added as a final step before sending a prompt. It affects how data flows between the database, tools, agent, and model and how responses are handled afterward.
+Sensitive data changes the design of an AI agent. You cannot add redaction only as the final step before you send a prompt. Redaction affects the data flow between the database, the tools, the agent, and the model. It also affects how the system handles the response.
 
-I also found that having multiple providers is only part of making an agent reliable. Validation, predictable failure handling, and fallback behavior are just as important. A system should still behave sensibly when a model is unavailable or returns something unexpected.
+More than one provider is only one part of agent reliability. Validation, predictable failure handling, and fallback behavior are also important. A system must still operate correctly when a model is not available or returns an unexpected result.
 
-Finally, tracing is important when working with agentic systems. Being able to inspect what the agent does, which tools it calls, and how it reaches a result makes debugging much easier, especially when the workflows involve employee records.
+Tracing is important for agentic systems. When you can inspect what the agent does, which tools it calls, and how it gets a result, debugging is much easier. This is especially true when the workflows use employee records.

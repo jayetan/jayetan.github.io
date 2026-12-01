@@ -537,36 +537,6 @@
     "imageAlt": "bpi netflix gamification app screenshot"
   },
   {
-    "id": "ph-com-ccwd",
-    "name": "CCWD App",
-    "year": "2021",
-    "status": "decommissioned",
-    "size": "small",
-    "summary": "Android application for CCWD for viewing records.",
-    "tags": [
-      "Flutter",
-      "Dart",
-      "API",
-      "Node.js",
-      "TypeScript"
-    ],
-    "caseStudy": "ccwd"
-  },
-  {
-    "id": "healthcare-api",
-    "name": "Healthcare API",
-    "year": "2021",
-    "status": "ongoing",
-    "size": "small",
-    "summary": "Django REST Framework API built for a healthcare app.",
-    "tags": [
-      "Django",
-      "Python",
-      "REST",
-      "Bot Crawler"
-    ]
-  },
-  {
     "id": "covid-outcomes",
     "name": "COVID Outcomes",
     "year": "2020",

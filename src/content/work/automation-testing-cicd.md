@@ -2,7 +2,7 @@
 title: 'Automation, Testing & CI/CD'
 summary: 'Automated reporting, daily site checks, and CI/CD workflows that cut down repetitive tasks and keep the team informed.'
 description: 'A collection of Playwright automation tools, website monitoring scripts, and CI/CD pipelines built to simplify reporting, catch issues early, and make releases easier to manage.'
-order: 3
+order: 4
 status: 'In daily use'
 tags: ['Playwright', 'CI/CD', 'Google Chat', 'WooCommerce', 'Test automation']
 ---

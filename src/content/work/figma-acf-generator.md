@@ -2,7 +2,7 @@
 title: 'Figma-to-ACF Code Generator (WP-CLI)'
 summary: 'A WP-CLI tool that converts Figma JSON into Tailwind markup and ACF block templates.'
 description: 'A custom code generator built for an internal WordPress starter theme, helping developers turn Figma designs into reusable ACF blocks.'
-order: 2
+order: 3
 status: 'Ready for client work'
 tags: ['WP-CLI', 'PHP', 'ACF Pro', 'Tailwind CSS', 'Figma']
 ---

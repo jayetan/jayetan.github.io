@@ -2,7 +2,7 @@
 title: 'Ashlar WP-CLI Tools'
 summary: 'Two custom WP-CLI tools that simplify working with Figma design tokens and ACF block templates in the Ashlar WordPress starter.'
 description: 'Built two WP-CLI tools for an internal WordPress starter: one converts Figma design tokens into Tailwind CSS v4, while the other validates ACF fields and generates matching render templates.'
-order: 5
+order: 6
 status: 'In daily use'
 tags: ['WP-CLI', 'PHP', 'Tailwind CSS', 'ACF Pro', 'Figma']
 ---

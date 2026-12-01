@@ -2,7 +2,7 @@
 title: 'Internal HR Application (Next.js)'
 summary: 'An internal HR portal for Greydient Lab, bringing employee records, leave management, project resourcing, peer reviews, and onboarding into one place.'
 description: 'Development of an internal HR portal using Next.js, with employee management, leave approval workflows, resourcing calendars, peer reviews, onboarding, and role-based access.'
-order: 7
+order: 8
 status: 'Internal tool'
 tags: ['Next.js', 'React', 'Prisma', 'MySQL', 'Firebase']
 ---

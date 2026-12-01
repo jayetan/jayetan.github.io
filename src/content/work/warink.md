@@ -2,7 +2,7 @@
 title: 'WARINK'
 summary: 'A multimedia storytelling website I developed for a library-led veteran exhibit that reached a wide public audience.'
 description: 'Developed the WARINK website as the sole developer, bringing together photography, personal stories, audio, and video for a multimedia veteran exhibit.'
-order: 8
+order: 9
 status: 'Decommissioned'
 tags: ['HTML5', 'Bootstrap', 'CSS', 'jQuery']
 ---

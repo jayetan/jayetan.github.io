@@ -2,7 +2,7 @@
 title: 'Ashlar WordPress Theme'
 summary: 'A WordPress starter theme built around reusable components, structured ACF blocks, and a modern frontend toolchain. Now in its third version.'
 description: 'A WordPress starter theme developed since 2021, evolving through three versions with ACF Pro, Tailwind CSS v4, TypeScript, Alpine.js, and Vite.'
-order: 6
+order: 7
 status: 'In daily use'
 tags: ['WordPress', 'PHP', 'Tailwind CSS', 'TypeScript', 'ACF Pro']
 ---
